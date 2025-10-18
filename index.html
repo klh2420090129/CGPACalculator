@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CGPA Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- jsPDF (UMD) from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="tabs">
+        <button id="tab-add" class="tab active">Add CGPA</button>
+        <button id="tab-view" class="tab">View CGPA</button>
+      </nav>
+
+      <section class="card" id="add-card">
+        <h1>Add Student CGPA</h1>
+        <form id="cgpa-form">
+          <label>Student Name:
+            <input id="student-name" name="name" type="text" required />
+          </label>
+          <label>Roll Number:
+            <input id="roll-number" name="roll" type="text" required />
+          </label>
+          <label>CGPA:
+            <input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn">Add CGPA</button>
+          </div>
+        </form>
+
+        <div class="download-area">
+          <button id="download-from-add" class="link-like">Download PDF</button>
+        </div>
+      </section>
+
+      <section class="card" id="view-card" hidden>
+        <h1>View Student CGPA</h1>
+        <div class="view-list">
+          <p><strong>Student Name:</strong> <span id="view-name">—</span></p>
+          <p><strong>Roll Number:</strong> <span id="view-roll">—</span></p>
+          <p><strong>CGPA:</strong> <span id="view-cgpa">—</span></p>
+        </div>
+        <div class="download-area">
+          <button id="download-from-view" class="btn">Download PDF</button>
+        </div>
+      </section>
+
+      <footer class="attribution">Student CGPA demo — saved locally in your browser</footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
